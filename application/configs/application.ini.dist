@@ -49,6 +49,11 @@ resources.doctrine2.connection.options.password = 'xxx'
 resources.doctrine2.connection.options.host     = 'localhost'
 resources.doctrine2.connection.options.charset  = 'utf8'
 
+;; To talk to MySQL over verified TLS, point PDO at the CA that signed the server
+;; certificate (the option key is PDO::MYSQL_ATTR_SSL_CA). With the CA set, PHP both
+;; encrypts and verifies the server certificate - a wrong CA makes the connection fail.
+;resources.doctrine2.connection.options.driverOptions.1009 = "/etc/mysql/ssl/mysql-ssl-ca.crt"
+
 ;; Doctrine2 requires Memcache for maximum efficency. Without Memcache
 ;; it can be highly inefficient and will slow page requests down.
 ;;
