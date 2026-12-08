@@ -194,11 +194,14 @@
      * Generates a random password of the given length from [a-zA-Z0-9].
      * It makes sure that the generated password contains digits, lowercase and uppercase characters.
      *
+     * Some characters are excluded from the set as they are easy to misread:
+     * 0, 1, O, I and lowercase l. Same set as OSS_String::randomPassword().
+     *
      * @author Roland Huszti <roland _at_ opensolutions.ie>
      */
     function randomPassword( pwdLength )
     {
-        var charSet = "0123456789abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        var charSet = "23456789abcdefghijkmnopqrstuvwxyz23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
         var password = '';
 
         while( true )
